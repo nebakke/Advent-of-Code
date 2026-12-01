@@ -29,11 +29,10 @@ func main() {
 
   for number, _ := range numbers {
     if numbers[number] > numbers[topNums[0]] {
-      topNums[2] = topNums[1]
-      topNums[1] = topNums[0]
+      copy(topNums[1:], topNums[:])
       topNums[0] = number
     } else if numbers[number] > numbers[topNums[1]] {
-      topNums[2] = topNums[1]
+      copy(topNums[2:], topNums[1:])
       topNums[1] = number
     } else if numbers[number] > numbers[topNums[2]] {
       topNums[2] = number
